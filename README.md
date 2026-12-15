@@ -48,10 +48,11 @@ Each figure folder's README describes the exact CLI options and lists every outp
 
 Each run writes a `manifest.json` containing:
 - base random seed and the set of per-replication seeds derived from it,
-- every parameter with its source tag (**T4** = manuscript Table 4, **REF** = cited
-  reference, **ASSUMED** = modelling assumption not in Table 4),
+- every parameter with its source tag (**T4** = the simulation-parameter table of the
+  manuscript, which is Table 3 in the published version; **REF** = cited reference,
+  **ASSUMED** = modelling assumption not in that table),
 - the SHA-256 of the script that produced the outputs and of the Python packages used,
-- the engine self-test report (M/M/1, M/D/1, accumulating priority Eq. 15a, HARQ
+- the engine self-test report (M/M/1, M/D/1, accumulating priority Eq. (14), HARQ
   truncated-geometric; the full set must pass or the script aborts).
 
 With the same base seed and the same package versions the run is bit-reproducible.
@@ -62,7 +63,7 @@ Figures 3, 4 and 5 use byte-for-byte identical simulator logic, inlined inside e
 standalone script. The engine is validated against seven analytical queueing references
 on every run; results that could not be verified against the analytics are not reported.
 
-## Known limitations (also documented in the manuscript, Section 5)
+## Known limitations (also documented in the manuscript, Section 3.7)
 
 - The radio layer is a synthetic WINNER II D2a / log-normal-shadowing / Rician-fading
   channel. It is **not** ITU-R P.1812 and the figures are **not** field-validated.
@@ -72,9 +73,25 @@ on every run; results that could not be verified against the analytics are not r
   conclusion is reported in the sensitivity sweep of Figure 3.
 - The 99.9 % reliability target shown on Figure 4 is a generic SIL-3-style benchmark;
   the FRMCS 99.9999 % target is NOT met by any simulated configuration at any load.
-- The 100 ms handover execution time (Table 4) is an assumed procedure duration, not
+- The 100 ms handover execution time (Table 3) is an assumed procedure duration, not
   a measured interruption duration; the per-cause attribution in Figure 5 separates
   the assumed nominal handover blackout from radio-link failures and low-SINR outages.
+
+## Cross-references to the published manuscript
+
+The code comments, the generated `*_model_summary.md` / `*_manuscript_snippet.md` files and the
+archived manifests were written during the review and refer to the numbering of an earlier
+revision. They are kept unchanged on purpose, because every manifest stores the SHA-256 of the
+script that produced it. For the published version of the manuscript:
+
+| In the code and archived outputs | In the published manuscript |
+|---|---|
+| Table 4 (tag `T4`) | Table 3 (simulation environment and modeling parameters) |
+| Eq. 15a (accumulating-priority waiting time) | Eq. (14) |
+| Eq. (16) (overlap crossing time) | Eq. (15) |
+| Eq. (17) (handover timing feasibility) | Eq. (16) |
+| Eq. 7a (effective retransmission probability) | Eq. (9) |
+| Section 5 (limitations) | Section 3.7 |
 
 ## License
 
